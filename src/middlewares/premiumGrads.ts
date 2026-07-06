@@ -1,0 +1,27 @@
+import { NextFunction, Request, Response } from "express";
+import { SubscriptionStatus } from "../../generated/prisma/enums";
+import { catchAsync } from "../utils/catchAsync";
+import { prisma } from "../lib/prisma";
+
+export const subscriptionGuard = () => {
+  return  catchAsync(
+    async(req : Request, res:Response, next: NextFunction)=>{
+      const userId =  req.user?.id;
+
+      const subscription = await prisma.subscription.findUnique({
+        where : {
+          userId
+        }
+      });
+
+      if(!subscription){
+        throw new Error("please subscribe to get access to Premium contents")
+      }
+
+      if(subscription?.status !== SubscriptionStatus.ACTIVE){
+        throw new Error("Please subscribe again to access Premium contents")
+      }
+      next();
+    }
+  )
+};

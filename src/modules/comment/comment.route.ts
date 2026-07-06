@@ -1,0 +1,52 @@
+import { Router } from "express";
+import { auth } from "../../middlewares/auth";
+import { Role } from "../../../generated/prisma/enums";
+import { commentController } from "./comment.controller";
+
+
+
+
+const router = Router();
+
+
+// Done
+router.post("/", 
+  auth(Role.USER, Role.ADMIN, Role.AUTHOR),
+  commentController.createComment
+);
+
+
+router.get("/author/:authorId", 
+  auth(Role.USER, Role.ADMIN, Role.AUTHOR),
+  commentController.getCommentByAuthorId
+);
+
+
+router.get("/:postId", 
+  auth(Role.USER, Role.ADMIN, Role.AUTHOR),
+  commentController.getCommentBypostId
+);
+
+
+router.patch("/:commentId", 
+  auth(Role.USER, Role.ADMIN, Role.AUTHOR),
+  commentController.updateComment
+);
+
+
+router.delete("/:commentId", 
+  auth(Role.USER, Role.ADMIN, Role.AUTHOR),
+  commentController.deleteComment
+);
+
+
+router.put("/:commentId/moderate", 
+  auth(Role.USER, Role.ADMIN, Role.AUTHOR),
+  commentController.moderateComment
+);
+
+
+
+export const commentRoutes = router;
+
+

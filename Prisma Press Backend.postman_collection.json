@@ -1,0 +1,595 @@
+{
+  "info": {
+    "_postman_id": "a5344415-28fe-4075-bd29-670b1c35aaf7",
+    "name": "Prisma Press Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49694262",
+    "_collection_link": "https://go.postman.co/collection/49694262-a5344415-28fe-4075-bd29-670b1c35aaf7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\" : \"Random\",\r\n    \"email\" : \"abc8@gmail.com\",\r\n    \"password\" : \"123456\",\r\n    \"profilePhoto\" : \"www.google.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/users/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get  My Profile",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\" : \"Random\",\r\n    \"email\" : \"abc8@gmail.com\",\r\n    \"password\" : \"123456\",\r\n    \"profilePhoto\" : \"www.google.com\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/users/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\" : \"Updated Name 1\",\r\n    \"email\" : \"abc8@gmail.com\",\r\n    \"bio\" : \"New bio added\",\r\n    \"profilePhoto\" : \"www.youtube.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/users/my-profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users",
+                "my-profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n     \"email\" : \"abc7@gmail.com\",\r\n    \"password\" : \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n     \"email\" : \"abc9@gmail.com\",\r\n    \"password\" : \"123456\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/refresh-token",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "refresh-token"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Post",
+      "item": [
+        {
+          "name": "Create Post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\" : \"My Second Premiun Post\",\r\n   \"content\" : \"Content of the post goes here.\",\r\n   \"thumbnail\" : \"https://example.com/thumbnail.jpg\",\r\n   \"isFeatured\" : false,\r\n   \"isPremium\" : true,\r\n   \"status\" : \"PUBLISHED\" ,\r\n   \"tags\" : [\"typescri\", \"prisma\", \"express\"]  \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/posts",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Post",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\" : \"My Second Post\",\r\n   \"content\" : \"Content of the post goes here.\",\r\n   \"thumbnail\" : \"https://example.com/thumbnail.jpg\",\r\n   \"isFeatured\" : false,\r\n   \"status\" : \"PUBLISHED\" ,\r\n   \"tags\" : [\"typescri\", \"prisma\", \"express\"]  \r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/posts?tags=[\"prisma\"]",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "Christiano Ronaldo",
+                  "disabled": true
+                },
+                {
+                  "key": "content",
+                  "value": "Ronaldo",
+                  "disabled": true
+                },
+                {
+                  "key": "searchTerm",
+                  "value": "Ronaldo",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "1",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "3",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "asc",
+                  "description": "asc / desc",
+                  "disabled": true
+                },
+                {
+                  "key": "tags",
+                  "value": "[\"prisma\"]"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Post By Id",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\" : \"My Second Post\",\r\n   \"content\" : \"Content of the post goes here.\",\r\n   \"thumbnail\" : \"https://example.com/thumbnail.jpg\",\r\n   \"isFeatured\" : false,\r\n   \"status\" : \"PUBLISHED\" ,\r\n   \"tags\" : [\"typescri\", \"prisma\", \"express\"]  \r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/posts/3ae1c916-07a0-41e1-8e7f-c70e4c271ad7",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "posts",
+                "3ae1c916-07a0-41e1-8e7f-c70e4c271ad7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Posts",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\" : \"My Second Post\",\r\n   \"content\" : \"Content of the post goes here.\",\r\n   \"thumbnail\" : \"https://example.com/thumbnail.jpg\",\r\n   \"isFeatured\" : false,\r\n   \"status\" : \"PUBLISHED\" ,\r\n   \"tags\" : [\"typescri\", \"prisma\", \"express\"]  \r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/posts/my-posts",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "posts",
+                "my-posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Post",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\" : \"My Second Post And Updated\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/posts/c1d89a44-6597-4aee-92c7-431f7cda62a5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "posts",
+                "c1d89a44-6597-4aee-92c7-431f7cda62a5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/posts/6922f9fd-c42b-4ea9-a138-cf59f9b432c7",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "posts",
+                "6922f9fd-c42b-4ea9-a138-cf59f9b432c7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Post Stats",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\" : \"My Second Post\",\r\n   \"content\" : \"Content of the post goes here.\",\r\n   \"thumbnail\" : \"https://example.com/thumbnail.jpg\",\r\n   \"isFeatured\" : false,\r\n   \"status\" : \"PUBLISHED\" ,\r\n   \"tags\" : [\"typescri\", \"prisma\", \"express\"]  \r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/posts/stats",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "posts",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\" : \"My Second Post\",\r\n   \"content\" : \"Content of the post goes here.\",\r\n   \"thumbnail\" : \"https://example.com/thumbnail.jpg\",\r\n   \"isFeatured\" : false,\r\n   \"status\" : \"PUBLISHED\" ,\r\n   \"tags\" : [\"typescri\", \"prisma\", \"express\"]  \r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/blog",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "blog"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "Christiano Ronaldo",
+                  "disabled": true
+                },
+                {
+                  "key": "content",
+                  "value": "Ronaldo",
+                  "disabled": true
+                },
+                {
+                  "key": "searchTerm",
+                  "value": "Ronaldo",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "1",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "3",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "asc",
+                  "description": "asc / desc",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comment",
+      "item": [
+        {
+          "name": "Create Comment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"content\" : \"This is  Second comment\",\r\n    \"postId\" : \"d7866a00-dc8c-4e1e-b659-fedbefcd0c63\"\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/comments",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Subscription",
+      "item": [
+        {
+          "name": "Create Checkout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\" : \"Random\",\r\n    \"email\" : \"abc8@gmail.com\",\r\n    \"password\" : \"123456\",\r\n    \"profilePhoto\" : \"www.google.com\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/subscription/checkout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "subscription",
+                "checkout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Subscription Status",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\" : \"Random\",\r\n    \"email\" : \"abc8@gmail.com\",\r\n    \"password\" : \"123456\",\r\n    \"profilePhoto\" : \"www.google.com\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/subscription/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "subscription",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Premium Post",
+      "item": [
+        {
+          "name": "Get Premium Posts",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\" : \"Random\",\r\n    \"email\" : \"abc8@gmail.com\",\r\n    \"password\" : \"123456\",\r\n    \"profilePhoto\" : \"www.google.com\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/premium",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "premium"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
